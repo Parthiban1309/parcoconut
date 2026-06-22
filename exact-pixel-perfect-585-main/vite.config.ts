@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Force Nitro on with the Vercel preset for self-hosted CI builds (e.g. Vercel).
+  // Without this, a build outside the Lovable sandbox skips Nitro and produces no
+  // deployable server output, which surfaces on Vercel as "404: NOT_FOUND".
+  // Inside a Lovable build this override is ignored (the preset is forced to Cloudflare).
+  nitro: { preset: "vercel" },
 });
